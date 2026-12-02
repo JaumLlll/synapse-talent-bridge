@@ -17,8 +17,20 @@ const Hero = () => {
       }} />
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="grid items-center gap-2 sm:gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(240px,0.85fr)] lg:gap-10">
-          <div className="order-2 text-center md:order-1 md:text-left">
+        <div className="flex flex-col items-center text-center">
+          <div className="mascot-transition w-full max-w-[190px] sm:max-w-[260px] lg:max-w-[340px] mb-5 sm:mb-8">
+            {[mascotOne, mascotTwo, mascotThree].map((asset, index) => (
+              <img
+                key={asset.asset_id}
+                src={asset.url}
+                alt={index === 0 ? "Mascote neon DataBridge" : ""}
+                aria-hidden={index > 0}
+                className={`mascot-frame mascot-frame-${index + 1}`}
+              />
+            ))}
+          </div>
+
+          <div className="w-full max-w-3xl">
             <p className="text-secondary font-medium mb-2 sm:mb-4 tracking-widest uppercase text-sm opacity-0 animate-fade-up" style={{ animationDelay: "0.1s" }}>
               IA para todos
             </p>
@@ -26,23 +38,17 @@ const Hero = () => {
               Fazemos a ponte entre o dia a dia do seu negócio e a{" "}
               <span className="text-gradient-primary">tecnologia certa</span>
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-5 sm:mb-10 opacity-0 animate-fade-up" style={{ animationDelay: "0.5s" }}>
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-5 sm:mb-10 opacity-0 animate-fade-up" style={{ animationDelay: "0.5s" }}>
               O que mais toma seu tempo ou tira seu sono no negócio? Vamos começar por aqui.
               A solução a gente constrói junto com você. E por que não já usando IA?
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start opacity-0 animate-fade-up" style={{ animationDelay: "0.7s" }}>
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center opacity-0 animate-fade-up" style={{ animationDelay: "0.7s" }}>
               <Button variant="hero" size="lg" className="text-base px-6 py-6" asChild>
                 <a href={whatsappLink("topo")} target="_blank" rel="noopener noreferrer">
                   Agende uma conversa gratuita <ArrowRight className="ml-2" size={18} />
                 </a>
               </Button>
             </div>
-          </div>
-
-          <div className="mascot-transition order-1 mx-auto w-full max-w-[170px] sm:max-w-[300px] md:order-2 lg:max-w-[420px]">
-            {[mascotOne, mascotTwo, mascotThree].map((asset, index) => (
-              <img key={asset.asset_id} src={asset.url} alt={index === 0 ? "Mascote neon DataBridge" : ""} aria-hidden={index > 0} className={`mascot-frame mascot-frame-${index + 1}`} />
-            ))}
           </div>
         </div>
       </div>
