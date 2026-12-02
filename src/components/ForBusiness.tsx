@@ -16,8 +16,8 @@ const cards = [
 const ForBusiness = () => (
   <section id="por-que" className="py-24 relative">
     <div className="container mx-auto px-4">
-      <div className="grid lg:grid-cols-2 gap-16 items-center">
-        <div>
+      <div className="space-y-12">
+        <div className="max-w-3xl mx-auto text-center">
           <p className="text-primary font-medium mb-3 tracking-widest uppercase text-sm">Por que a DataBridge</p>
           <h2 className="text-3xl md:text-5xl font-heading font-bold mb-8">
             Não vendemos tecnologia pronta.{" "}
@@ -29,7 +29,7 @@ const ForBusiness = () => (
             </a>
           </Button>
         </div>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="cards-row">
           {cards.map((b) => (
             <div key={b.title} className="glass rounded-xl p-5 hover:shadow-glow-primary transition-all duration-500 group">
               <div className="overflow-hidden rounded-lg mb-4">

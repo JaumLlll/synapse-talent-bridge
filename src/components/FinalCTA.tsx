@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
+import CompanyForm from "@/components/CompanyForm";
 
 const FinalCTA = () => (
   <section id="contato" className="py-24 relative">
@@ -18,6 +19,7 @@ const FinalCTA = () => (
           Falar no WhatsApp <ArrowRight className="ml-2" size={18} />
         </a>
       </Button>
+      <CompanyForm />
     </div>
   </section>
 );

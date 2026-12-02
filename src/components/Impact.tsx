@@ -7,8 +7,7 @@ const Impact = () => (
           Cada projeto transforma <span className="text-gradient-hero">duas histórias</span>
         </h2>
         <p className="text-muted-foreground text-lg leading-relaxed">
-          Quando você contrata a DataBridge, seu negócio ganha tecnologia e um jovem da periferia ganha
-          experiência real em IA, sempre com supervisão de especialistas.
+          Quando você contrata DataBridge, seu negócio ganha tecnologia de alta ponta e utiliza o que é de mais inovador em inteligência artificial e automação de processos.
         </p>
       </div>
     </div>

@@ -23,10 +23,10 @@ const About = () => (
         </h2>
         <p className="text-muted-foreground text-lg leading-relaxed">
           A DataBridge nasceu para levar a pequenos negócios a mesma tecnologia das grandes empresas,
-          e para abrir as portas da inteligência artificial a jovens da periferia.
+          e para abrir as portas da inteligência artificial a jovens aprendizes.
         </p>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div className="cards-row cards-row-three max-w-5xl mx-auto">
         {founders.map((f) => (
           <div key={f.name} className="glass rounded-xl p-6">
             <h3 className="font-heading font-semibold mb-1">{f.name}</h3>

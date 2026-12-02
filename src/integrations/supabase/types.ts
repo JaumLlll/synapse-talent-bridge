@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      company_requests: {
+        Row: {
+          company_name: string
+          contact_name: string
+          created_at: string
+          email: string
+          id: string
+          message: string
+          phone: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_name: string
+          contact_name: string
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          phone: string
+        }
+        Update: {
+          company_name?: string
+          contact_name?: string
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          phone?: string
+        }
+        Relationships: []
+      }
       contacts: {
         Row: {
           created_at: string

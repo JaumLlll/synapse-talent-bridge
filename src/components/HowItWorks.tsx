@@ -40,7 +40,7 @@ const HowItWorks = () => (
           Entender, construir, praticar e <span className="text-gradient-hero">escalar</span>
         </h2>
       </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="cards-row">
         {steps.map((s) => (
           <div
             key={s.number}

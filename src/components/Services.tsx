@@ -19,7 +19,7 @@ const Services = () => (
           Como a tecnologia pode ajudar o <span className="text-gradient-primary">seu negócio</span>
         </h2>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="cards-row">
         {services.map((s) => (
           <div key={s.title} className="glass rounded-xl p-5 hover:shadow-glow-primary transition-all duration-500 group">
             <div className="overflow-hidden rounded-lg mb-4">

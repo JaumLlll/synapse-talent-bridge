@@ -36,15 +36,14 @@ const Navbar = () => {
         </a>
 
         {/* Links horizontais */}
-        <div className="hidden sm:flex items-center gap-0.5">
+        <div className="hidden md:flex items-center gap-2">
           {navLinks.map((l) => (
-            <a
+            <Button variant="hero" size="sm" asChild className="text-xs px-2.5 h-8" key={l.label}><a
               key={l.label}
               href={l.href}
-              className="px-2 py-2 text-xs font-medium text-muted-foreground hover:text-foreground rounded-md hover:bg-muted/50 transition-colors duration-200"
             >
               {l.label}
-            </a>
+            </a></Button>
           ))}
           <Button variant="hero" size="sm" className="ml-2 text-xs px-2.5 h-8" asChild>
             <a href={whatsappLink("menu")} target="_blank" rel="noopener noreferrer">Fale Conosco</a>
@@ -52,33 +51,32 @@ const Navbar = () => {
         </div>
 
         {/* Mobile toggle */}
-        <div className="sm:hidden flex items-center gap-1">
-          <button
-            className="p-2 text-foreground rounded-md hover:bg-muted/50 transition-colors"
+        <div className="md:hidden flex items-center gap-1">
+          <Button variant="hero" size="icon"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
+            aria-expanded={open}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* Mobile menu */}
       <div
-        className={`sm:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
           open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="glass-strong border-t border-border/50 px-4 pb-4 pt-1">
+        <div className="glass-strong border-t border-border/50 px-4 pb-4 pt-3 grid gap-2">
           {navLinks.map((l) => (
-            <a
+            <Button variant="hero" size="sm" asChild key={l.label}><a
               key={l.label}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="block py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:pl-2 transition-all duration-200"
             >
               {l.label}
-            </a>
+            </a></Button>
           ))}
           <Button variant="hero" size="sm" className="w-full mt-2" asChild>
             <a href={whatsappLink("menu celular")} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Fale Conosco</a>

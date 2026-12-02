@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -74,7 +72,35 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
   }
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.cards-row-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards-row > * { min-width: 0; }
+.mascot-transition { position: relative; aspect-ratio: 1; }
+.mascot-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; animation: mascot-crossfade 15s infinite; }
+.mascot-frame-2 { animation-delay: 5s; }
+.mascot-frame-3 { animation-delay: 10s; }
+@keyframes mascot-crossfade {
+  0%, 27% { opacity: 1; }
+  33.333%, 94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (max-width: 767px) {
+  .cards-row, .cards-row-three { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(240px, 78%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+  .cards-row > * { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mascot-frame { animation: none; }
+  .mascot-frame-1 { opacity: 1; }
 }
 
 @layer utilities {

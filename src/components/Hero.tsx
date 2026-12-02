@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import dataBridgeRobot from "@/assets/databridge-robot.png";
+import mascotOne from "@/assets/mascot-neon-1.png.asset.json";
+import mascotTwo from "@/assets/mascot-neon-2.png.asset.json";
+import mascotThree from "@/assets/mascot-neon-3.png.asset.json";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const Hero = () => {
@@ -15,12 +17,12 @@ const Hero = () => {
       }} />
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="grid items-center gap-2 sm:gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] lg:gap-10">
-          <div className="order-2 text-center lg:order-1 lg:text-left">
+        <div className="grid items-center gap-2 sm:gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(240px,0.85fr)] lg:gap-10">
+          <div className="order-2 text-center md:order-1 md:text-left">
             <p className="text-secondary font-medium mb-2 sm:mb-4 tracking-widest uppercase text-sm opacity-0 animate-fade-up" style={{ animationDelay: "0.1s" }}>
               IA para todos
             </p>
-            <h1 className="text-[1.7rem] sm:text-5xl md:text-6xl xl:text-6xl font-heading font-bold leading-tight mb-3 sm:mb-6 opacity-0 animate-fade-up text-balance" style={{ animationDelay: "0.3s" }}>
+            <h1 className="text-[1.7rem] sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-heading font-bold leading-tight mb-3 sm:mb-6 opacity-0 animate-fade-up text-balance" style={{ animationDelay: "0.3s" }}>
               Fazemos a ponte entre o dia a dia do seu negócio e a{" "}
               <span className="text-gradient-primary">tecnologia certa</span>
             </h1>
@@ -37,8 +39,10 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="order-1 mx-auto w-full max-w-[130px] opacity-0 animate-slide-in-right motion-reduce:animate-none motion-reduce:opacity-100 sm:max-w-[260px] lg:order-2 lg:max-w-[420px]" style={{ animationDelay: "0.2s" }}>
-            <img src={dataBridgeRobot} alt="Robô mascote da DataBridge acenando" className="h-auto w-full animate-float drop-shadow-2xl motion-reduce:animate-none" />
+          <div className="mascot-transition order-1 mx-auto w-full max-w-[170px] sm:max-w-[300px] md:order-2 lg:max-w-[420px]">
+            {[mascotOne, mascotTwo, mascotThree].map((asset, index) => (
+              <img key={asset.asset_id} src={asset.url} alt={index === 0 ? "Mascote neon DataBridge" : ""} aria-hidden={index > 0} className={`mascot-frame mascot-frame-${index + 1}`} />
+            ))}
           </div>
         </div>
       </div>
